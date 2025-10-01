@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Portafolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-light: linear-gradient(120deg, #d7e1ec, #f8f9fb);
+      --bg-dark: linear-gradient(120deg, #0f0f0f, #1a1a1a);
+      --card-light: rgba(255, 255, 255, 0.6);
+      --card-dark: rgba(30, 30, 30, 0.6);
+      --text-light: #222;
+      --text-dark: #f0f0f0;
+      --accent: #007aff;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* Bienvenida */
+    .welcome {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .welcome h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .welcome button {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .welcome button:hover {
+      background: #0051a8;
+      transform: scale(1.05);
+    }
+
+    header {
+      backdrop-filter: blur(15px);
+      background: var(--card-light);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.5s ease;
+    }
+
+    body.dark header {
+      background: var(--card-dark);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav button {
+      background: rgba(255, 255, 255, 0.6);
+      border: none;
+      padding: 10px 18px;
+      margin: 5px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      color: #222;
+    }
+
+    body.dark nav button {
+      background: rgba(50,50,50,0.6);
+      color: #f0f0f0;
+    }
+
+    nav button:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    nav button.activo {
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,122,255,0.4);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    section {
+      display: none;
+      max-width: 700px;
+      width: 100%;
+      background: var(--card-light);
+      padding: 30px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: opacity 0.5s ease, background 0.5s ease;
+      opacity: 0;
+    }
+
+    body.dark section {
+      background: var(--card-dark);
+    }
+
+    section.activa {
+      display: block;
+      opacity: 1;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: rgba(255, 255, 255, 0.8);
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 15px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    body.dark ul li {
+      background: rgba(40, 40, 40, 0.8);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: var(--card-light);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.5s ease;
+    }
+
+    body.dark footer {
+      background: var(--card-dark);
+    }
+
+    .social {
+      margin-top: 15px;
+    }
+
+    .social a {
+      color: var(--accent);
+      margin: 0 12px;
+      font-size: 24px;
+      transition: color 0.3s ease, transform 0.2s;
+    }
+
+    .social a:hover {
+      color: #0051a8;
+      transform: scale(1.1);
+    }
+
+    /* Formulario */
+    form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button.enviar {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button.enviar:hover {
+      background: #0051a8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de bienvenida -->
+  <div class="welcome" id="welcome">
+    <h1>👋 Bienvenido</h1>
+    <p>Hola, soy Fabian Duran. Explora mi portafolio.</p>
+    <button onclick="entrarSitio()">Entrar</button>
+  </div>
+
+  <header>
+    <h1>Mi Portafolio</h1>
+    <nav>
+      <button onclick="mostrar('inicio')" id="btn-inicio" class="activo">Inicio</button>
+      <button onclick="mostrar('biografia')" id="btn-biografia">Biografía</button>
+      <button onclick="mostrar('habilidades')" id="btn-habilidades">Habilidades</button>
+      <button onclick="mostrar('estudios')" id="btn-estudios">Estudios</button>
+      <button onclick="mostrar('proyectos')" id="btn-proyectos">Proyectos</button>
+      <button onclick="mostrar('contacto')" id="btn-contacto">Contacto</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="activa">
+      <h2>Página de Inicio</h2>
+      <p>Bienvenido a mi mundo digital. Aquí encontrarás información sobre mí, mis habilidades, mis estudios y mis proyectos destacados.</p>
+    </section>
+
+    <section id="biografia">
+      <h2>Biografía</h2>
+      <p>Soy un apasionado desarrollador web con gran interés por la tecnología, la creatividad y el diseño moderno. 
+      Me considero una persona proactiva, que disfruta enfrentar retos y aprender constantemente para mejorar mis habilidades.</p>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul>
+        <li>HTML, CSS y JavaScript avanzado</li>
+        <li>Frameworks: React, Vue.js</li>
+        <li>Desarrollo backend con Node.js y PHP</li>
+        <li>Bases de datos SQL y NoSQL</li>
+        <li>Diseño UX/UI con enfoque minimalista</li>
+      </ul>
+    </section>
+
+    <section id="estudios">
+      <h2>Estudios</h2>
+      <p>He realizado formación académica en desarrollo web y participado en bootcamps intensivos que me han permitido trabajar en proyectos reales. 
+      Además, me mantengo actualizado con cursos en línea de plataformas como Platzi y Udemy.</p>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <p>Algunos de mis proyectos más destacados incluyen:</p>
+      <ul>
+        <li>Portafolio personal con diseño responsivo.</li>
+        <li>Sistema de reservas para restaurantes.</li>
+        <li>Aplicación web de gestión de ventas.</li>
+        <li>Integraciones con APIs externas.</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Puedes comunicarte conmigo a través de mis redes sociales o enviarme un correo:</p>
+      <div class="social">
+        <a href="https://w.app/hdzjua" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@f_duran06?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.facebook.com/fmdmejia.duran/about" target="_blank"><i class="fab fa-facebook"></i></a>
+      </div>
+      <!-- Formulario correo -->
+      <form action="mailto:fmdmejiav@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <textarea name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        <button type="submit" class="enviar">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Fabian Duran</p>
+  </footer>
+
+  <script>
+    // Pantalla bienvenida
+    function entrarSitio() {
+      const welcome = document.getElementById("welcome");
+      welcome.style.opacity = "0";
+      setTimeout(() => {
+        welcome.style.display = "none";
+      }, 1000);
+    }
+
+    // Navegación
+    function mostrar(seccionId) {
+      const secciones = document.querySelectorAll("section");
+      const botones = document.querySelectorAll("nav button");
+
+      secciones.forEach(sec => {
+        if (sec.id === seccionId) {
+          sec.classList.add("activa");
+        } else {
+          sec.classList.remove("activa");
+        }
+      });
+
+      botones.forEach(btn => {
+        if (btn.id === "btn-" + seccionId) {
+          btn.classList.add("activo");
+        } else {
+          btn.classList.remove("activo");
+        }
+      });
+    }
+
+    // Detectar preferencia de modo oscuro del sistema
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function aplicarTema() {
+      if (prefersDark.matches) {
+        document.body.classList.add("dark");
+      } else {
+        document.body.classList.remove("dark");
+      }
+    }
+    aplicarTema();
+    prefersDark.addEventListener("change", aplicarTema);
+  </script>
+</body>
+</html>
